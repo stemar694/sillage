@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>SILLAGE · FM-1 installer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1620;color:#e3edf4;font:16px/1.5 system-ui,sans-serif}
+main{width:min(92%,580px);margin:4vh auto;padding-bottom:env(safe-area-inset-bottom)}header{display:flex;align-items:center;gap:20px}
+h1{font-size:38px;letter-spacing:-1.6px;margin:0}small{color:#7ee5d5;font:14px monospace}
+section{margin:22px 0;background:#182634;padding:24px;border:1px solid #334759;border-radius:16px}
+strong{color:#ffcb6b}p{margin:8px 0 16px}output{display:block;color:#9be7e2;overflow-wrap:anywhere}
+button{color:#101820;border:none;background:#76e4cf;font:inherit;font-weight:650;padding:13px 20px;border-radius:7px;cursor:pointer}
+#install{background:#ffcb6b}button:disabled{opacity:.36;cursor:default}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}footer,details{font-size:13px;color:#a6bbc9}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer}hr{border:0;border-top:1px solid #334759;margin:20px 0}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header svg{flex-shrink:0}button{min-height:48px;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid white;outline-offset:3px}
+nav button{flex:1 1 100%}button.secondary{color:#bcd3de;background:#253b4b}
+#device{font:14px monospace;color:#e3edf4;overflow-wrap:anywhere}
+#power{color:#ffcb6b;font-size:14px}#power:empty,#device:empty{display:none}
+dialog{background:#182634;color:inherit;width:min(92%,460px);border:1px solid #7ee5d5;border-radius:16px;padding:22px}
+dialog::backdrop{background:#071019dc}#approve{background:#ffcb6b}
+details{margin-top:16px}summary{padding:10px 0}output{min-height:3em}
+#steps{display:flex;gap:4px;padding:0;list-style:none}#steps li{background:#334759;flex:1;height:5px;border-radius:4px}
+#steps li.active{background:#76e4cf}[hidden]{display:none!important}
+@media(min-width:500px){nav button{flex:1 1 auto}}
+@media(max-width:400px){h1{font-size:30px}small{font-size:11px}header{gap:10px}section{padding:16px}}
+#diagnostics{border-top:1px solid #334759;font-size:14px}
+#diagnostics summary{color:#9be7e2;min-height:48px;line-height:28px}
+#diagnostics dl{margin:0;display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:8px}
+#diagnostics dd{margin:0;overflow-wrap:anywhere;color:#e3edf4}
+#diagnostics #diag-error{color:#ffcb6b}
+#diag-log{background:#0d1620;border-radius:8px;padding:12px;max-height:min(34vh,300px);overflow:auto;font:12px/1.6 monospace;user-select:text}
+#diagnostics nav{margin:8px 0}#diagnostics button{flex:1;padding:10px 6px}
+#diag-feedback{color:#9be7e2}
+select{display:block;width:100%;margin:6px 0;padding:12px;background:#0d1620;color:#7ee5d5;border:1px solid #527184;border-radius:9px;font:inherit}
+
+body{background:linear-gradient(160deg,#321432,#130f1d 40%);color:#fff3dd;min-height:100vh}
+header{justify-content:space-between}h1{font:bold clamp(52px,13vw,94px)/1.1 Georgia,serif;color:#ffcb6b}
+.intro{font:italic 26px Georgia,serif;color:#ffadcb}
+section,dialog,.listen{background:#25192c;border:1px solid #55314c}
+.listen{border-radius:16px;padding:18px}audio{display:block;width:100%;height:44px}
+a,summary{color:#86e4d6}select{background:#1b1020}
+body{background:linear-gradient(160deg,#164943,#061d22 42%)}
+h1{font-size:clamp(29px,9vw,62px);letter-spacing:-.04em}
+h2{font:normal 28px Georgia,serif;margin:0 0 8px;color:#ffe4ad}
+section,.listen,dialog{background:#0d3032;border-color:#37615c}
+#pad{width:100%;height:90px;background:linear-gradient(100deg,#a4e8d4,#ffce8b);touch-action:none;user-select:none}
+meter,input{width:100%;height:28px;accent-color:#7ee5d5}
+</style>
+<main>
+<header><div><small>FM-1 / PARFUMERIE</small><h1>SILLAGE</h1></div>
+<svg viewBox="0 0 48 20" width="32%" aria-label="Four glass perfume bottles" shape-rendering="crispEdges">@ART@</svg></header>
+<p class="intro">A fragrance you can play.</p>
+<p>Explore 32 bottles in a tiny perfume shop. Hold a key to inhale. Release it and listen as the scent unfolds.</p>
+<div class="listen"><small>FOUR SCENTS ON C4</small>
+<p>Nile Garden / Chloe Rose / Fireplace / Iris Ink</p>
+<audio controls preload="none" src="data:audio/wav;base64,@AUDIO@"></audio></div>
+<section id="breath">
+<h2>SILLAGE Breath</h2>
+<p>Free controller for Android Chrome. Connect your FM-1 by USB and allow MIDI. Install SILLAGE below first if needed.</p>
+<nav><button id="connect" disabled>Connect FM-1</button></nav>
+<p id="device"></p>
+<output id="flow"></output>
+<button id="pad" disabled>Touch and slide for breath</button>
+<meter min="0" max="127" value="0" id="level" aria-label="Breath intensity"></meter>
+<label>Sensitivity <input id="gain" type="range" min="5" max="250" value="55"></label>
+<nav><button id="mic" disabled>Start microphone</button></nav>
+<details><summary>How it works and privacy</summary>
+<p>Pick a pitch on the FM-1. Drag right for more air, or allow the microphone, stay quiet for a second and exhale near it. Sound level becomes MIDI CC2. It also picks up speech and speakers. Use headphones. It cannot distinguish inhale from exhale or detect actual scents.</p>
+<p>No microphone recording or upload. Stop with the button or leave the page. Press EDIT on the FM-1 to return to key breathing.</p></details>
+</section>
+<section>
+<h2>Firmware installer</h2>
+<label for="release"><strong>Firmware version</strong></label>
+<select id="release" disabled>@OPTIONS@</select>
+<details><summary>Playing SILLAGE</summary>
+<p>PRESETS browses bottles. Knobs 1 to 4 set breath, wood, motion and trail. ALGORITHM changes concentration. In ENV, SELECT sets rise and knob 2 sets decay. LFO and FX use SELECT for rate and echo. Press the same menu button to exit.</p>
+<p>REC starts a new pattern. Change bottles and play up to eight keys, then press PLAY to repeat. SEQ and SELECT set tempo. SAVE stores your patch and pattern.</p></details>
+<p>Use desktop Chrome or Edge over HTTPS with Web MIDI and SysEx enabled.</p>
+<p>The update screen comes from the firmware already on your FM-1. SILLAGE’s animated loader appears on subsequent updates when its loader is active.</p>
+<strong>Experimental firmware</strong>
+<p>This update replaces your FM-1 firmware and may affect saved sounds. Back up anything you need first. This build has not been tested on hardware.</p>
+<p>Connect one standalone FM-1 with a USB data cable. On Android, open this page in Chrome and use a USB-C data cable or USB host adapter. Close other MIDI apps. Allow MIDI access when prompted.</p>
+<hr>
+<ol id="steps" aria-hidden="true" hidden><li></li><li></li><li></li><li></li><li></li></ol>
+<output id="status" role="status">Checking the embedded firmware…</output>
+<div id="power"></div>
+<nav><button id="install" disabled>Install SILLAGE</button></nav>
+<nav id="presets" hidden><button class="secondary" id="backup">Save presets</button>
+<button class="secondary" id="restore">Restore presets</button></nav>
+<input id="file" type="file" accept=".hbk" hidden>
+<details id="diagnostics">
+<summary>MIDI diagnostics</summary>
+<dl>
+<dt>Secure context</dt><dd id="diag-secure"></dd>
+<dt>Web MIDI</dt><dd id="diag-api"></dd>
+<dt>Permission</dt><dd id="diag-permission"></dd>
+<dt>SysEx</dt><dd id="diag-sysex"></dd>
+<dt>Inputs</dt><dd id="diag-inputs">Awaiting access</dd>
+<dt>Outputs</dt><dd id="diag-outputs">Awaiting access</dd>
+<dt>Last error</dt><dd id="diag-error">None</dd>
+</dl>
+<p>Recent USB events and selected MIDI traffic in hex (UTC). Logs stay on this device. Review before sharing, especially preset data.</p>
+<pre id="diag-log" tabindex="0" aria-label="Recent MIDI messages">No events yet.</pre>
+<nav><button class="secondary" id="diag-clear">Clear log</button><button class="secondary" id="diag-copy">Copy log</button></nav>
+<div id="diag-feedback" role="status"></div>
+</details>
+<details><summary>Backups and recovery</summary>
+This protocol cannot export the installed firmware. On compatible Dock devices, save preset banks as an .hbk file. Restore replaces matching banks and checks them afterwards. It does not roll back firmware.
+If interrupted, keep the unit powered. Only resume a known interruption of this same package.</details>
+</section>
+<dialog id="review" aria-labelledby="question">
+<strong id="question"></strong><p>Keep this page open and the USB cable connected.</p>
+<nav><button class="secondary" id="cancel" autofocus>Cancel</button><button id="approve">Continue</button></nav>
+</dialog>
+<p>Keep the screen awake and this page in front until verification finishes. Turn down the volume first.</p>
+<footer><a href="https://github.com/stemar694/sillage">Source code and controls</a>
+<details><summary>Package and licenses</summary><pre>FM-1_996
+SHA-256 <span id="hash"></span>
+Updater from joakimeriksson/fm1-dock, based on Felucca
+GPL-3.0-only · See source for copyright notices
+@LICENSE@</pre></details></footer>
+</main>
+@FIRMWARE@
+<script>@JS@</script>
+</html>

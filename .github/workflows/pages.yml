@@ -1,0 +1,36 @@
+name: SILLAGE Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: sillage-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/page.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Verify live HTML
+        env:
+          SITE: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          for i in {1..12}; do
+            if curl -fsSL --max-time 15 "$SITE" -o "$RUNNER_TEMP/live.html" &&
+               cmp docs/index.html "$RUNNER_TEMP/live.html"; then exit 0; fi
+            sleep 5
+          done
+          exit 1
