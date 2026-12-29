@@ -1,6 +1,8 @@
 import base64, hashlib, json, re
 from pathlib import Path
-assert list(Path("docs").iterdir()) == [Path("docs/index.html")]
+expected={"index.html","play/index.html","play/engine.js","play/processor.js",
+          "play/play.js","play/style.css","play/sillage.wasm"}
+assert {str(f.relative_to("docs")) for f in Path("docs").rglob("*") if f.is_file()}==expected
 page = Path('docs/index.html').read_text()
 releases = json.loads(Path('installer/release.json').read_text())
 packages=re.findall('octet-stream">([^<]+)',page)

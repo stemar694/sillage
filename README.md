@@ -1,5 +1,12 @@
 # SILLAGE 0.1.0
 
+[Play SILLAGE in your browser](https://stemar694.github.io/sillage/play/)
+
+No FM-1, USB, MIDI permissions or installation needed. Tap Start sound
+and hold a piano key. Lift your finger to exhale. Slide on the breath
+strip or use the optional microphone. Headphones are recommended.
+Save keeps the patch and eight-step sequence in this browser.
+
 [Open SILLAGE Breath and the FM-1 installer](https://stemar694.github.io/sillage/)
 
 ![Scan with your phone to open SILLAGE](SILLAGE.png)
@@ -23,7 +30,18 @@ brighter cloud into a stereo trail. No scent sensor is involved.
   chooses pitch, default C4. CC2 controls airflow directly. Send zero
   to stop and press EDIT to switch back to virtual breathing.
 
-## Android
+## Pocket emulator
+
+The browser compiles the original instrument module and its DSP to
+WebAssembly with a small host adapter. It emulates SILLAGE controls and
+display, not the entire FM-1 CPU or its USB loader. The UI runs the
+shop and sequencer. An AudioWorklet renders stereo sound at 44.1 kHz.
+The mic is processed locally and only its amplitude drives the synth.
+To rebuild run phone/build.sh with Zig 0.13.0 and the pinned SDK.
+Run node tests/phone.js to verify the compiled binary. Touch, simulated
+mic and playback were tested in Chromium at 390 by 844.
+
+## Android with FM-1 hardware
 
 Use Chrome over HTTPS with a USB data cable and Web MIDI SysEx permission.
 After installing, connect the running SILLAGE device and use the touch

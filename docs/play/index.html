@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071e20">
+<title>SILLAGE · Pocket perfumery</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><h1>SILLAGE</h1><button id="sound" disabled>Loading…</button></header>
+<div id="status" role="status">Preparing the scent shelf…</div>
+<section class="top">
+<canvas width="240" height="240" aria-label="Animated perfume boutique. Tap a bottle on the shelf to select it."></canvas>
+<div id="sliders"></div>
+</section>
+<div class="chooser"><button id="prev" aria-label="Previous scent">‹</button><select id="scent" aria-label="Fragrance"></select><button id="next" aria-label="Next scent">›</button></div>
+<div class="controls"><button id="down" aria-label="Octave down">−</button><span id="oct">C4</span><button id="up" aria-label="Octave up">+</button><button id="mic">Use mic</button></div>
+<div id="keys" aria-label="Piano"></div>
+<button id="pad">Slide for breath →</button>
+<details id="micOptions"><summary>Mic sensitivity</summary><label>Quiet <input type="range" min="5" max="250" value="55" id="gain"> Sensitive</label>
+<p>Headphones help avoid feedback. The mic reacts to loudness, including speech. Audio stays on this device. Stop the mic to return to key breathing.</p></details>
+<div class="transport"><button id="rec">Record</button><button id="play">Play</button><button id="save">Save</button></div>
+<details><summary>Shape the scent &amp; tempo</summary><div id="more"></div></details>
+<details><summary>How to play</summary>
+<p>Tap Start sound. Hold a white or black key to inhale. Let go to exhale. Try a short tap and a two-second hold on the same note.</p>
+<p>Select a fragrance with the arrows, menu or bottle shelf. Drag the breath strip for continuous airflow. Use mic lets you blow near your phone while the keys choose pitch.</p>
+<p>Record clears the previous pattern. Choose scents and play up to eight notes, then tap Play to loop. Save keeps the current settings and pattern in this browser.</p>
+<p>On a computer play A W S E D F T G Y H U J K. If sound stops after switching apps, tap Start sound again.</p></details>
+<footer>Pocket edition · 32 fragrances <a href="../">FM-1 installer</a></footer>
+</main>
+<script type="module" src="play.js"></script>
+</html>
